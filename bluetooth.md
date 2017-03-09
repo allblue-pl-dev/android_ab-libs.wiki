@@ -78,13 +78,17 @@ public class MainActivity extends AppCompatActivity
         if (request_code == MainActivity.Request_EnableBluetooth) {
             if (result_code == RESULT_OK)
                 this.test();
+            return;
         } else if (request_code == MainActivity.Request_SelectDevice) {
             if (result_code == RESULT_OK) {
                 this.deviceInfo = data.getParcelableExtra(
                         BluetoothDevicesActivity.Result_Device);
                 this.test();
             }
+            return;
         }
+
+        super.onActivityResult(request_code, result_code, data);
     }
 
     @Override
