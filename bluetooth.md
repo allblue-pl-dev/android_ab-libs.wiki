@@ -112,6 +112,18 @@ public class MainActivity extends AppCompatActivity
 
         super.onDestroy();
     }
+
+    @Override
+    public void onRequestPermissionsResult(int request_code,
+            @NonNull String[] permissions, @NonNull int[] grant_results)
+    {
+        if (request_code == MainActivity.Request_EnableBluetooth) {
+            this.printer_Set();
+            return;
+        }
+
+        super.onRequestPermissionsResult(request_code, permissions, grant_results);
+    }
 }
 
 
